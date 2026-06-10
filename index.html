@@ -1,0 +1,286 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="高端数字创意工作室网站。" />
+    <title>数字创意工作室</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="site-shell" id="siteShell">
+      <header class="topbar" aria-label="主导航">
+        <nav class="topnav">
+          <button class="nav-link is-active" type="button" id="homeButton">首页</button>
+          <button class="nav-link" type="button" id="workButton">作品</button>
+          <button class="nav-link" type="button" id="infoButton">信息</button>
+          <button class="nav-link editor-toggle" type="button" id="editorButton" hidden aria-hidden="true">编辑</button>
+        </nav>
+      </header>
+
+      <main class="home-page page-view is-active" id="homePage">
+        <section class="home-hero reveal" id="homeStage">
+          <div class="home-field" aria-hidden="true">
+            <span style="--x: 9%; --y: 18%; --d: 0.8">identity</span>
+            <span style="--x: 71%; --y: 14%; --d: 1.35">motion</span>
+            <span style="--x: 58%; --y: 66%; --d: 1.1">spatial web</span>
+            <span style="--x: 19%; --y: 72%; --d: 1.5">systems</span>
+            <span style="--x: 83%; --y: 47%; --d: 0.95">editorial</span>
+          </div>
+          <div class="home-copy">
+            <p class="eyebrow" id="homeEyebrow">Interactive studio / Visual systems / Digital spaces</p>
+            <h1 id="homeTitle">构建会回应的数字空间</h1>
+            <p class="home-lede" id="homeLede">
+              我们把品牌、影像、界面和动效组织成可被探索的体验，让首页像一个安静但有生命的入口。
+            </p>
+            <button class="home-jump" type="button" id="homeWorkLink">进入作品</button>
+          </div>
+        </section>
+      </main>
+
+      <main class="work-page page-view" id="workPage" hidden>
+        <section class="work-hero reveal">
+          <p class="eyebrow" id="workEyebrow">Selected cases / Digital platforms / Brand systems</p>
+          <h1 id="workTitle">精选作品</h1>
+          <p id="workLede">
+            以大图、克制文字和错位节奏呈现项目索引，让每个案例先以画面进入，再由标题和标签完成定位。
+          </p>
+        </section>
+        <section class="work-grid" id="workGrid" aria-label="作品列表"></section>
+      </main>
+
+      <main class="info-page page-view" id="infoPage" hidden>
+        <section class="contact-hero reveal">
+          <figure>
+            <img
+              id="infoImage"
+              src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=88"
+              alt="工作室空间"
+              loading="lazy"
+            />
+          </figure>
+          <div>
+            <p class="eyebrow" id="infoEyebrow">Contact / Studio / Start a project</p>
+            <h1 id="infoTitle">信息</h1>
+          </div>
+        </section>
+
+        <section class="contact-marquee reveal" aria-label="联系提示">
+          <p id="infoMarqueeA">保持联系 · Get in touch · 开始项目 · Say hello ·</p>
+          <p id="infoMarqueeB">保持联系 · Get in touch · 开始项目 · Say hello ·</p>
+        </section>
+
+        <section class="contact-grid reveal">
+          <div class="contact-lede">
+            <h2 id="infoLedeTitle">准备好一起搭建新的数字空间了吗？</h2>
+            <p id="infoLede">
+              写信、来电、预约一次简短通话，告诉我们你的品牌、项目阶段和想解决的问题。
+            </p>
+          </div>
+          <address>
+            <a href="mailto:hello@studio.example" id="infoEmail">hello@studio.example</a>
+            <a href="tel:+8600000000000" id="infoPhone">+86 000 0000 0000</a>
+            <span id="infoLocation">上海 / 阿姆斯特丹 / 远程协作</span>
+          </address>
+        </section>
+
+        <section class="story-link reveal">
+          <p class="eyebrow" id="infoStoryEyebrow">Our story</p>
+          <h2 id="infoStoryTitle">我们相信清晰的结构，比喧闹的装饰更有力量。</h2>
+        </section>
+      </main>
+
+      <main class="detail-page page-view" id="detailPage" hidden>
+        <button class="back-button" type="button" id="backButton">返回</button>
+        <button class="detail-edit-button" type="button" id="detailEditorButton" hidden aria-hidden="true">编辑</button>
+        <section class="detail-hero reveal">
+          <figure>
+            <video id="detailVideo" autoplay muted loop playsinline preload="metadata" hidden></video>
+            <img id="detailImage" alt="" />
+          </figure>
+          <div class="detail-heading">
+            <p class="eyebrow" id="detailTags"></p>
+            <h1 id="detailTitle"></h1>
+            <p id="detailDescription"></p>
+          </div>
+        </section>
+        <section class="detail-editorial reveal">
+          <p class="eyebrow">Case Study</p>
+          <h2>以图像建立第一印象，再用克制的信息组织项目叙事。</h2>
+          <p>
+            详情页保留作品索引的极简节奏，让大幅图像成为页面中心。标题、标签与说明放置在下方，形成类似高端案例页的阅读顺序。
+          </p>
+        </section>
+        <section class="detail-notes reveal" id="detailNotes" aria-label="案例内容"></section>
+        <section class="detail-gallery reveal" aria-label="案例延展图片">
+          <figure>
+            <img id="detailImageSecondary" alt="" />
+          </figure>
+          <div>
+            <p class="eyebrow">Visual system</p>
+            <h2 id="detailSystemTitle"></h2>
+          </div>
+        </section>
+      </main>
+
+      <aside class="editor-panel" id="editorPanel" aria-label="可视化编辑面板" hidden>
+        <div class="editor-panel__header">
+          <p class="eyebrow">Visual Editor</p>
+          <button type="button" id="editorCloseButton">关闭</button>
+        </div>
+        <p class="editor-hint">点击作品卡后，可在这里替换图片与文字。修改会自动保存在当前浏览器。</p>
+        <div class="home-editor" id="homeEditor" hidden>
+          <p class="eyebrow">Home Copy</p>
+          <p class="editor-hint">直接修改首页文字，内容会自动保存在当前浏览器。</p>
+          <label>
+            <span>顶部小字</span>
+            <input id="homeEyebrowInput" type="text" />
+          </label>
+          <label>
+            <span>首页标题</span>
+            <textarea id="homeTitleInput" rows="3"></textarea>
+          </label>
+          <label>
+            <span>首页说明</span>
+            <textarea id="homeLedeInput" rows="4"></textarea>
+          </label>
+          <label>
+            <span>按钮文字</span>
+            <input id="homeButtonInput" type="text" />
+          </label>
+          <button type="button" id="homeResetButton">恢复首页默认</button>
+        </div>
+        <div class="section-editor" id="workIntroEditor" hidden>
+          <p class="eyebrow">Work Intro</p>
+          <p class="editor-hint">修改作品页“精选作品”上下的文字。</p>
+          <label>
+            <span>顶部小字</span>
+            <input id="workEyebrowInput" type="text" />
+          </label>
+          <label>
+            <span>作品页标题</span>
+            <textarea id="workTitleInput" rows="3"></textarea>
+          </label>
+          <label>
+            <span>标题下说明</span>
+            <textarea id="workLedeInput" rows="4"></textarea>
+          </label>
+          <button type="button" id="workIntroResetButton">恢复作品页默认</button>
+        </div>
+        <div class="section-editor" id="infoEditor" hidden>
+          <p class="eyebrow">Info Page</p>
+          <p class="editor-hint">修改信息页文字与主图，内容会自动保存。</p>
+          <label>
+            <span>主图</span>
+            <input id="infoImageInput" type="file" accept="image/*" />
+          </label>
+          <label>
+            <span>顶部小字</span>
+            <input id="infoEyebrowInput" type="text" />
+          </label>
+          <label>
+            <span>信息页标题</span>
+            <textarea id="infoTitleInput" rows="3"></textarea>
+          </label>
+          <label>
+            <span>滚动文字</span>
+            <input id="infoMarqueeInput" type="text" />
+          </label>
+          <label>
+            <span>正文标题</span>
+            <textarea id="infoLedeTitleInput" rows="3"></textarea>
+          </label>
+          <label>
+            <span>正文说明</span>
+            <textarea id="infoLedeInput" rows="4"></textarea>
+          </label>
+          <label>
+            <span>邮箱</span>
+            <input id="infoEmailInput" type="text" />
+          </label>
+          <label>
+            <span>电话</span>
+            <input id="infoPhoneInput" type="text" />
+          </label>
+          <label>
+            <span>地点</span>
+            <input id="infoLocationInput" type="text" />
+          </label>
+          <label>
+            <span>底部小字</span>
+            <input id="infoStoryEyebrowInput" type="text" />
+          </label>
+          <label>
+            <span>底部标题</span>
+            <textarea id="infoStoryTitleInput" rows="3"></textarea>
+          </label>
+          <button type="button" id="infoResetButton">恢复信息页默认</button>
+        </div>
+        <label>
+          <span>作品标题</span>
+          <input id="editorTitle" type="text" />
+        </label>
+        <label>
+          <span>作品说明</span>
+          <textarea id="editorDescription" rows="3"></textarea>
+        </label>
+        <label>
+          <span>标签</span>
+          <input id="editorTags" type="text" />
+        </label>
+        <label>
+          <span>图片比例</span>
+          <select id="editorRatio">
+            <option value="1.5">横向大图</option>
+            <option value="1.48">舞台图比例</option>
+            <option value="1">方图</option>
+            <option value="0.82">竖图</option>
+          </select>
+        </label>
+        <label class="editor-upload">
+          <span>替换作品图</span>
+          <input id="editorImage" type="file" accept="image/*" />
+        </label>
+        <div class="editor-actions">
+          <button type="button" id="editorResetButton">恢复当前作品默认</button>
+          <button type="button" id="editorClearButton">清空全部本地修改</button>
+        </div>
+        <div class="compact-editor" id="compactEditor" hidden>
+          <p class="eyebrow">Detail Images</p>
+          <p class="editor-hint">点击详情页色块后，可替换对应图片与下标。</p>
+          <label>
+            <span>图片下标</span>
+            <input id="compactCaption" type="text" />
+          </label>
+          <label id="compactVariantLabel">
+            <span>色块比例大小</span>
+            <select id="compactVariant">
+              <option value="wide">横向大块</option>
+              <option value="tall">竖向大块</option>
+              <option value="square">方形色块</option>
+              <option value="small">小型色块</option>
+            </select>
+          </label>
+          <div class="compact-size-editor" id="compactSizeEditor">
+            <label>
+              <span>宽度 %</span>
+              <input id="compactWidth" type="number" min="8" max="90" step="0.5" />
+            </label>
+            <label>
+              <span>高度 px</span>
+              <input id="compactHeight" type="number" min="80" max="1400" step="10" />
+            </label>
+          </div>
+          <label class="editor-upload">
+            <span>替换当前色块</span>
+            <input id="compactImageInput" type="file" accept="image/*" />
+          </label>
+          <button type="button" id="compactResetButton">恢复当前色块</button>
+        </div>
+      </aside>
+    </div>
+
+    <script src="./app.js?v=editable-sections-1"></script>
+  </body>
+</html>
