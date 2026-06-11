@@ -1,4 +1,4 @@
-﻿const workCases = [
+const workCases = [
   {
     title: "舞台空间设计改造",
     detailTitle: "舞台空间设计改造方案",
@@ -182,6 +182,7 @@ let selectedEditorIndex = 0;
 let currentDetailIndex = 0;
 let selectedCompactIndex = 0;
 let editorMode = "work";
+let workVideoObserver = null;
 let emptyCompactVideoObserver = null;
 let emptyCompactScrollPauseTimer = null;
 let isEmptyCompactScrolling = false;
@@ -235,13 +236,10 @@ function renderWork() {
   workGrid.innerHTML = workCases
     .map(
       (item, index) => {
-        const media = item.video
-          ? `<video src="${item.video}" poster="${item.image}" autoplay muted loop playsinline preload="metadata" aria-label="${item.title}动态作品图"></video>`
-          : `<img src="${item.image}" alt="${item.title}案例图片" loading="lazy" />`;
         return `
         <a class="work-card reveal${isEditorOpen && selectedEditorIndex === index ? " is-selected" : ""}" href="#" style="--ratio:${item.ratio};--mobile-ratio:${item.mobileRatio}" data-index="${index}">
           <figure>
-            ${item.video ? `<video src="${item.video}" poster="${item.image}" autoplay muted loop playsinline preload="metadata" aria-label="${item.title}动态作品图"></video>` : ""}
+            ${item.video ? `<video data-src="${item.video}" poster="${item.image}" muted loop playsinline preload="none" aria-label="${item.title}动态作品图"></video>` : ""}
             <img src="${item.image}" alt="${item.title}案例图片" loading="lazy" />
           </figure>
           <div class="work-copy">
@@ -254,6 +252,57 @@ function renderWork() {
       }
     )
     .join("");
+  setupWorkVideoLazyLoad();
+}
+
+function loadWorkVideo(video) {
+  if (!video || video.dataset.loaded === "true") return;
+  const src = video.dataset.src;
+  if (!src) return;
+  video.dataset.loaded = "true";
+  video.src = src;
+  video.preload = "metadata";
+  video.load();
+  video.play().catch(() => {});
+}
+
+function setupWorkVideoLazyLoad() {
+  if (workVideoObserver) {
+    workVideoObserver.disconnect();
+    workVideoObserver = null;
+  }
+
+  const videos = Array.from(workGrid.querySelectorAll("video[data-src]"));
+  if (!videos.length) return;
+
+  videos.forEach((video) => {
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.pause();
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    videos.forEach(loadWorkVideo);
+    return;
+  }
+
+  workVideoObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target;
+        if (entry.isIntersecting) {
+          loadWorkVideo(video);
+          if (video.dataset.loaded === "true") video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    },
+    { rootMargin: "180px 0px", threshold: 0.01 }
+  );
+
+  videos.forEach((video) => workVideoObserver.observe(video));
 }
 
 function getHomeCopySnapshot() {
